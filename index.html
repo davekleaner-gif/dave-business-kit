@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dave Business Kit — Dave Pro Detailing</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --gold: #C9A84C;
+    --gold-light: #e0c06a;
+    --gold-dim: rgba(201,168,76,0.15);
+    --white: #f5f5f0;
+    --grey: #1a1a1a;
+    --grey-mid: #2a2a2a;
+    --grey-text: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 60px 24px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(201,168,76,0.06) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    position: relative;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 12vw, 120px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    position: relative;
+    animation: fadeUp 0.9s ease 0.1s both;
+  }
+
+  .hero h1 .gold { color: var(--gold); }
+
+  .hero-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(16px, 3vw, 22px);
+    font-weight: 400;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--grey-text);
+    margin-top: 16px;
+    position: relative;
+    animation: fadeUp 0.9s ease 0.2s both;
+  }
+
+  .hero-desc {
+    max-width: 560px;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(245,245,240,0.7);
+    margin-top: 28px;
+    position: relative;
+    animation: fadeUp 0.9s ease 0.3s both;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 44px;
+    position: relative;
+    animation: fadeUp 0.9s ease 0.4s both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.3);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    border: 1px solid rgba(201,168,76,0.4);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    background: var(--gold-dim);
+  }
+
+  .price-hero {
+    position: relative;
+    margin-top: 48px;
+    animation: fadeUp 0.9s ease 0.5s both;
+  }
+
+  .price-tag {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .price-old {
+    font-size: 18px;
+    color: var(--grey-text);
+    text-decoration: line-through;
+  }
+
+  .price-new {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .price-note {
+    font-size: 13px;
+    color: var(--grey-text);
+    letter-spacing: 1px;
+    margin-top: 6px;
+  }
+
+  /* ── SECTION ── */
+  section {
+    padding: 100px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 6vw, 64px);
+    line-height: 1;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+  }
+
+  .section-title .gold { color: var(--gold); }
+
+  /* ── PAIN SECTION ── */
+  .pain-section {
+    background: var(--grey);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .pain-section > div {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 24px;
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  .pain-card {
+    background: var(--black);
+    padding: 36px 28px;
+    border-left: 3px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+
+  .pain-card:hover { border-left-color: var(--gold); }
+
+  .pain-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .pain-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .pain-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(245,245,240,0.6);
+  }
+
+  /* ── WHAT'S INSIDE ── */
+  .modules {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 56px;
+  }
+
+  .module {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: center;
+    gap: 24px;
+    background: var(--grey);
+    padding: 28px 32px;
+    border: 1px solid rgba(255,255,255,0.04);
+    transition: all 0.25s ease;
+    cursor: default;
+  }
+
+  .module:hover {
+    background: var(--grey-mid);
+    border-color: rgba(201,168,76,0.2);
+    transform: translateX(4px);
+  }
+
+  .module-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--gold);
+    opacity: 0.4;
+    line-height: 1;
+  }
+
+  .module-info h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .module-info p {
+    font-size: 14px;
+    color: rgba(245,245,240,0.55);
+    line-height: 1.6;
+    max-width: 600px;
+  }
+
+  .module-tag {
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.25);
+    color: var(--gold);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+
+  /* ── PROPUESTA B2B ── */
+  .doc-preview {
+    background: var(--grey);
+    border: 1px solid rgba(201,168,76,0.15);
+    margin-top: 56px;
+    overflow: hidden;
+  }
+
+  .doc-header {
+    background: var(--gold);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .doc-header span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+
+  .doc-body {
+    padding: 40px 32px;
+  }
+
+  .doc-section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    margin-top: 28px;
+  }
+
+  .doc-section-title:first-child { margin-top: 0; }
+
+  .doc-line {
+    font-size: 14px;
+    color: rgba(245,245,240,0.7);
+    line-height: 1.8;
+    padding-left: 12px;
+    border-left: 2px solid rgba(201,168,76,0.2);
+    margin-bottom: 4px;
+  }
+
+  .doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+
+  .doc-table th {
+    background: rgba(201,168,76,0.1);
+    color: var(--gold);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 12px;
+  }
+
+  .doc-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: rgba(245,245,240,0.7);
+  }
+
+  .doc-table tr:last-child td { border-bottom: none; }
+
+  .doc-table tr:hover td { background: rgba(201,168,76,0.04); }
+
+  /* ── CHECKLIST ── */
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+    margin-top: 56px;
+  }
+
+  .checklist-block {
+    background: var(--grey);
+    padding: 28px;
+  }
+
+  .checklist-block h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 13px;
+    color: rgba(245,245,240,0.65);
+  }
+
+  .check-box {
+    width: 18px; height: 18px;
+    border: 1.5px solid rgba(201,168,76,0.4);
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .check-item.checked .check-box {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .check-item.checked .check-box::after {
+    content: '✓';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 11px;
+    color: var(--black);
+    font-weight: 700;
+  }
+
+  .check-item.damage .check-box {
+    border-color: rgba(255,100,100,0.5);
+  }
+
+  .check-label { flex: 1; }
+
+  .check-status {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+  }
+
+  .status-ok { color: #4CAF50; background: rgba(76,175,80,0.1); }
+  .status-damage { color: #ff6464; background: rgba(255,100,100,0.1); }
+  .status-na { color: var(--grey-text); }
+
+  /* ── PRECIOS ── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    margin-top: 56px;
+  }
+
+  .price-card {
+    background: var(--grey);
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease;
+  }
+
+  .price-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--grey-text);
+    opacity: 0.3;
+  }
+
+  .price-card.featured::before { background: var(--gold); opacity: 1; }
+
+  .price-card:hover { transform: translateY(-4px); }
+
+  .price-card-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--grey-text);
+    margin-bottom: 8px;
+  }
+
+  .price-card.featured .price-card-label { color: var(--gold); }
+
+  .price-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .price-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--gold);
+    line-height: 1;
+    margin: 16px 0;
+  }
+
+  .price-card ul {
+    list-style: none;
+    margin-top: 20px;
+  }
+
+  .price-card li {
+    font-size: 13px;
+    color: rgba(245,245,240,0.6);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .price-card li::before { content: '→'; color: var(--gold); font-size: 11px; }
+
+  /* ── TÉRMINOS ── */
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    margin-top: 56px;
+  }
+
+  .term-card {
+    background: var(--grey);
+    padding: 32px 28px;
+  }
+
+  .term-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .term-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .term-card p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(245,245,240,0.55);
+  }
+
+  /* ── WHO IS FOR ── */
+  .for-section {
+    background: var(--grey);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .for-section > div {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 100px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .for-list { list-style: none; margin-top: 24px; }
+
+  .for-list li {
+    display: flex;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgba(245,245,240,0.75);
+  }
+
+  .for-icon { font-size: 20px; flex-shrink: 0; }
+
+  .not-for {
+    background: rgba(255,100,100,0.04);
+    border: 1px solid rgba(255,100,100,0.1);
+    padding: 24px;
+    margin-top: 24px;
+  }
+
+  .not-for h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,100,100,0.7);
+    margin-bottom: 14px;
+  }
+
+  .not-for li {
+    font-size: 13px;
+    color: rgba(245,245,240,0.45);
+    padding: 4px 0;
+    list-style: none;
+    display: flex;
+    gap: 10px;
+  }
+
+  .not-for li::before { content: '✗'; color: rgba(255,100,100,0.5); }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .about-visual {
+    background: var(--grey);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 40px 32px;
+    text-align: center;
+    position: relative;
+  }
+
+  .about-visual::before {
+    content: 'DBK';
+    position: absolute;
+    top: 16px; right: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    opacity: 0.4;
+  }
+
+  .avatar-initial {
+    width: 80px; height: 80px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--black);
+    margin: 0 auto 20px;
+  }
+
+  .about-visual h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .about-visual p {
+    font-size: 13px;
+    color: var(--grey-text);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'Barlow Condensed', sans-serif;
+    margin-bottom: 24px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 24px;
+  }
+
+  .stat {
+    background: var(--black);
+    padding: 16px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--grey-text);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .about-text h2 { margin-bottom: 24px; }
+
+  .about-text p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(245,245,240,0.65);
+    margin-bottom: 16px;
+  }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    background: var(--grey);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    text-align: center;
+    padding: 100px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-final::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
+  }
+
+  .cta-final h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 8vw, 80px);
+    line-height: 1;
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .cta-final p {
+    font-size: 16px;
+    color: rgba(245,245,240,0.6);
+    max-width: 480px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .cta-final .btn-primary { font-size: 18px; padding: 20px 56px; }
+
+  .guarantee {
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--grey-text);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 24px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  footer .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--grey-text);
+    letter-spacing: 1px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .module {
+      grid-template-columns: 48px 1fr;
+    }
+    .module-tag { display: none; }
+    .module-num { font-size: 32px; }
+    .for-section > div { grid-template-columns: 1fr; gap: 40px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .checklist-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     HERO
+═══════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-grid"></div>
+
+  <div class="badge">Dave Pro Detailing · Murcia</div>
+
+  <h1>
+    DAVE<br>
+    <span class="gold">BUSINESS</span><br>
+    KIT
+  </h1>
+
+  <p class="hero-sub">El sistema que uso yo cada día — ahora en tus manos</p>
+
+  <p class="hero-desc">
+    Todo lo que tardé meses en construir: propuestas B2B reales, lista de verificación de vehículos, estructura de precios probada y condiciones legales. Listo para usar mañana mismo.
+  </p>
+
+  <div class="price-hero">
+    <div class="price-tag">
+      <span class="price-old">74€</span>
+      <span class="price-new">37€</span>
+      <span style="background:var(--gold);color:var(--black);font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;padding:6px 12px;align-self:center;">−50%</span>
+    </div>
+    <p class="price-note">Precio de lanzamiento · Pago único · Sin suscripciones</p>
+  </div>
+
+  <div class="hero-cta">
+    <a href="https://buy.stripe.com/8x24gs0dFeot14F8ZC4wM05" target="_blank" class="btn-primary">Quiero el kit →</a>
+    <a href="#contenido" class="btn-secondary">Ver qué incluye</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PAIN POINTS
+═══════════════════════════════════════ -->
+<div class="pain-section">
+  <div>
+    <div class="section-label">El problema real</div>
+    <h2 class="section-title">¿Te suena<br>alguna de estas?</h2>
+
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">📋</div>
+        <h3>Presupuestos en WhatsApp</h3>
+        <p>Mandas precios por mensaje y el cliente no te toma en serio. O peor — te regatean porque no parece profesional.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🤝</div>
+        <h3>Trabajos que te superan</h3>
+        <p>Te entra un trabajo de corrección o cerámico que te queda grande y no tienes a nadie de confianza a quien llamar para que te eche una mano.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">📝</div>
+        <h3>Sin checklist de entrega</h3>
+        <p>Trabajas el coche, lo entregas, y un cliente dice que esa raya ya estaba. Sin documento, sin firma, sin prueba.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">💸</div>
+        <h3>Precios sin estructura</h3>
+        <p>Cobras diferente a cada cliente, no sabes si estás ganando o perdiendo, y tienes miedo de subir precios.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     QUÉ INCLUYE
+═══════════════════════════════════════ -->
+<section id="contenido">
+  <div class="section-label">Contenido del kit</div>
+  <h2 class="section-title">4 documentos.<br><span class="gold">Un negocio profesional.</span></h2>
+  <p style="color:rgba(245,245,240,0.55); font-size:16px; max-width:560px; line-height:1.7;">
+    No son plantillas genéricas de internet. Son los documentos reales que uso en Dave Pro Detailing, adaptados para que cualquier detailer los pueda usar desde el primer día.
+  </p>
+
+  <div class="modules">
+    <div class="module">
+      <div class="module-num">01</div>
+      <div class="module-info">
+        <h3>Propuesta de Colaboración B2B</h3>
+        <p>Documento profesional para presentarte a talleres, concesionarios y flotas de empresa. Incluye presentación de servicios, tarifas preferenciales, condiciones de colaboración y llamada a la acción. Lista para personalizar e imprimir.</p>
+      </div>
+      <div class="module-tag">PDF editable</div>
+    </div>
+    <div class="module">
+      <div class="module-num">02</div>
+      <div class="module-info">
+        <h3>Checklist de Recepción de Vehículo</h3>
+        <p>Formulario completo para documentar el estado del vehículo al recibirlo: carrocería, interior, mecánica visible, extras. Incluye espacio para observaciones, fotografías y firma del cliente. Tu escudo legal ante reclamaciones.</p>
+      </div>
+      <div class="module-tag">PDF + Word</div>
+    </div>
+    <div class="module">
+      <div class="module-num">03</div>
+      <div class="module-info">
+        <h3>Estructura de Precios Completa</h3>
+        <p>Tabla de servicios organizada por categorías: detailing a domicilio, corrección de pintura, recubrimientos cerámicos y extras. Con explicación de qué incluye cada servicio y cómo presentarlo al cliente sin que pida descuento.</p>
+      </div>
+      <div class="module-tag">Excel + PDF</div>
+    </div>
+    <div class="module">
+      <div class="module-num">04</div>
+      <div class="module-info">
+        <h3>Términos y Condiciones Generales</h3>
+        <p>Condiciones legales adaptadas al detailing profesional en España: responsabilidad sobre vehículos, política de pagos y cancelaciones, garantías de los tratamientos y protección de datos. Revisadas y listas para tu negocio.</p>
+      </div>
+      <div class="module-tag">PDF editable</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     PROPUESTA B2B (PREVIEW)
+═══════════════════════════════════════ -->
+<section>
+  <div class="section-label">Vista previa · Documento 01</div>
+  <h2 class="section-title">Propuesta<br><span class="gold">B2B Real</span></h2>
+  <p style="color:rgba(245,245,240,0.55); font-size:15px; max-width:480px; line-height:1.7; margin-bottom: 8px;">
+    Así es la estructura de la propuesta que uso para acercarme a talleres y concesionarios. Resultados: colaboraciones activas con volumen mensual garantizado.
+  </p>
+
+  <div class="doc-preview">
+    <div class="doc-header">
+      <span>Dave Pro Detailing — Propuesta de Colaboración Profesional</span>
+      <span>Confidencial</span>
+    </div>
+    <div class="doc-body">
+
+      <div class="doc-section-title">01 · Quiénes somos</div>
+      <div class="doc-line">Dave Pro Detailing es un centro especializado en tratamiento y protección de vehículos ubicado en San Javier, Murcia.</div>
+      <div class="doc-line">Instaladores certificados de Gtechniq. Más de 200 trabajos completados desde 2023.</div>
+      <div class="doc-line">Servicio a domicilio y trabajos especializados en local propio: C/ San Luis 61, 1ºB.</div>
+
+      <div class="doc-section-title">02 · Asistencia técnica a detailers</div>
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th>Modalidad</th>
+            <th>Tarifa</th>
+            <th>Mínimo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Asistencia por horas (en tu local o el mío)</td><td>45 €/hora</td><td>2 horas · 90€</td></tr>
+          <tr><td>Jornada completa — corrección + cerámico</td><td>Presupuesto cerrado</td><td>desde 200€</td></tr>
+          <tr><td>Aplicación de recubrimiento cerámico</td><td>Presupuesto cerrado</td><td>Consultar</td></tr>
+          <tr><td>Corrección de pintura en equipo</td><td>45 €/hora</td><td>2 horas · 90€</td></tr>
+        </tbody>
+      </table>
+
+      <div class="doc-section-title">03 · Condiciones de colaboración</div>
+      <div class="doc-line">Facturación mensual consolidada. Pago a 30 días.</div>
+      <div class="doc-line">Recogida y entrega de vehículos en sus instalaciones (radio 15 km).</div>
+      <div class="doc-line">Comunicación directa y respuesta en menos de 2 horas en horario laboral.</div>
+      <div class="doc-line">Informe fotográfico de cada trabajo para su uso comercial.</div>
+
+      <div class="doc-section-title">04 · Próximo paso</div>
+      <div class="doc-line">Reunión sin compromiso de 20 minutos para ver cómo podemos trabajar juntos.</div>
+      <div class="doc-line">📞 686 369 451 · davekleaner@gmail.com · daveprodetailing.com</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CHECKLIST PREVIEW
+═══════════════════════════════════════ -->
+<section>
+  <div class="section-label">Vista previa · Documento 02</div>
+  <h2 class="section-title">Checklist de<br><span class="gold">Recepción</span></h2>
+  <p style="color:rgba(245,245,240,0.55); font-size:15px; max-width:480px; line-height:1.7;">
+    Antes de tocar el coche, documentas su estado. Después de que el cliente firma, no hay discusión posible.
+  </p>
+
+  <div class="checklist-grid">
+    <div class="checklist-block">
+      <h3>🚗 Carrocería exterior</h3>
+      <div class="check-item checked"><div class="check-box"></div><span class="check-label">Paragolpes delantero</span><span class="check-status status-ok">OK</span></div>
+      <div class="check-item damage"><div class="check-box"></div><span class="check-label">Aleta delantera izquierda</span><span class="check-status status-damage">Daño</span></div>
+      <div class="check-item checked"><div class="check-box"></div><span class="check-label">Capó</span><span class="check-status status-ok">OK</span></div>
+      <div class="check-item checked"><div class="check-box"></div><span class="check-label">Techo</span><span class="check-status status-ok">OK</span></div>
+      <div class="check-item checked"><div class="check-box"></div><span class="check-label">Laterales</span><span class="check-status status-ok">OK</span></div>
+      <div class="check-item checked"><div class="check-box"></div><span class="check-label">Paragolpes trasero</span><span class="check-status status-ok">OK</span></div>
+      <div class="check-item checked"><div class="check-box"></div><span class="check-label">Maletero</span><span class="check-status status-ok">OK</span></div>
+    </div>
+    <div class="checklist-block">
+      <h3>🔵 Cristales y ópticas</h3>
+      <div class="check-item checked"><div class="check-box"></div><span class="check-label">Parabrisas delantero</span><span class="check-status status-ok">OK</span></div>
+      <div class="check-item damage"><div class="check-box"></div><span class="check-label">Luna trasera</span><span class="check-status status-damage">Daño</span></div>
+      <div class="check-item checked"><div class="check-box"></div><span class="check-label">Faros delanteros</span><span class="check-status status-ok">OK</span></div>
+      <div class="check-item checked"><div class="check-box"></div><span class="check-label">Pilotos traseros</span><span class="check-status status-ok">OK</span></div>
+      <div class="check-item checked"><div class="check-box"></div><span class="check-label">Retrovisores</span><span class="check-status status-ok">OK</span></div>
+    </div>
+    <div class="checklist-block">
+      <h3>🛋️ Interior</h3>
+      <div class="check-item checked"><div class="check-box"></div><span class="check-label">Tapicería asientos</span><span class="check-status status-ok">OK</span></div>
+      <div class="check-item checked"><div class="check-box"></div><span class="check-label">Alfombrillas</span><span class="check-status status-ok">OK</span></div>
+      <div class="check-item checked"><div class="check-box"></div><span class="check-label">Salpicadero</span><span class="check-status status-ok">OK</span></div>
+      <div class="check-item"><div class="check-box"></div><span class="check-label">Techo interior</span><span class="check-status status-na">N/A</span></div>
+      <div class="check-item checked"><div class="check-box"></div><span class="check-label">Maletero interior</span><span class="check-status status-ok">OK</span></div>
+    </div>
+    <div class="checklist-block">
+      <h3>✍️ Firma y conformidad</h3>
+      <div style="margin-top:8px;">
+        <div class="doc-section-title" style="margin-top:0">Observaciones del cliente</div>
+        <div style="background:rgba(201,168,76,0.04); border:1px solid rgba(201,168,76,0.1); padding:16px; min-height:60px; font-size:13px; color:rgba(245,245,240,0.3); font-style:italic;">
+          Anotar aquí daños preexistentes no reflejados arriba...
+        </div>
+        <div class="doc-section-title" style="margin-top:20px">Conformidad</div>
+        <div style="display:flex; gap:24px; margin-top:8px;">
+          <div style="flex:1;">
+            <div style="font-size:11px; color:var(--grey-text); letter-spacing:1px; text-transform:uppercase; margin-bottom:8px;">Fecha recepción</div>
+            <div style="border-bottom:1px solid rgba(201,168,76,0.3); height:24px;"></div>
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:11px; color:var(--grey-text); letter-spacing:1px; text-transform:uppercase; margin-bottom:8px;">Firma cliente</div>
+            <div style="border-bottom:1px solid rgba(201,168,76,0.3); height:24px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PRECIOS
+═══════════════════════════════════════ -->
+<section>
+  <div class="section-label">Vista previa · Documento 03</div>
+  <h2 class="section-title">Estructura<br><span class="gold">de Precios</span></h2>
+
+  <p style="color:rgba(245,245,240,0.45); font-size:14px; font-style:italic; margin-top:24px; max-width:560px; border-left: 2px solid rgba(201,168,76,0.3); padding-left:16px;">
+    La estructura de precios completa — con todos los servicios, categorías y explicación de qué incluye cada uno — está dentro del kit. No la publicamos aquí para que no la use quien no la ha trabajado.
+  </p>
+
+  <div class="pricing-grid" style="margin-top:40px;">
+    <div class="price-card">
+      <div class="price-card-label">A domicilio</div>
+      <h3>Detailing</h3>
+      <div class="price-amount" style="font-size:32px; margin:12px 0;">6 servicios<br>con precio</div>
+      <ul>
+        <li>Exterior, interior y combinados</li>
+        <li>Servicio de mantenimiento mensual</li>
+        <li>Extras y add-ons definidos</li>
+        <li>Cómo presentarlo sin que regateen</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <div class="price-card-label">En local · Alto valor</div>
+      <h3>Cerámico</h3>
+      <div class="price-amount" style="font-size:32px; margin:12px 0;">3 niveles<br>con precio</div>
+      <ul>
+        <li>Entrada, intermedio y premium</li>
+        <li>Qué incluye cada nivel</li>
+        <li>Add-ons opcionales</li>
+        <li>Argumentario de venta incluido</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="price-card-label">En local</div>
+      <h3>Corrección</h3>
+      <div class="price-amount" style="font-size:32px; margin:12px 0;">3 fases<br>con precio</div>
+      <ul>
+        <li>Una, dos y tres fases definidas</li>
+        <li>Cuándo aplicar cada una</li>
+        <li>Cómo cotizar sin perder margen</li>
+        <li>Regla de oro antes del cerámico</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     TÉRMINOS
+═══════════════════════════════════════ -->
+<section>
+  <div class="section-label">Vista previa · Documento 04</div>
+  <h2 class="section-title">Términos y<br><span class="gold">Condiciones</span></h2>
+  <p style="color:rgba(245,245,240,0.55); font-size:15px; max-width:520px; line-height:1.7;">
+    Redactados para protegerte a ti, no para complicarle la vida al cliente. En español claro, sin lenguaje de abogado.
+  </p>
+
+  <div class="terms-grid">
+    <div class="term-card">
+      <div class="term-num">01</div>
+      <h3>Recepción del vehículo</h3>
+      <p>El cliente declara conocer el estado del vehículo al entregarlo. Cualquier daño previo queda documentado en el checklist firmado. Dave Pro Detailing no se responsabiliza de daños no declarados en la recepción.</p>
+    </div>
+    <div class="term-card">
+      <div class="term-num">02</div>
+      <h3>Pagos y cancelaciones</h3>
+      <p>Se requiere señal del 30% para trabajos superiores a 200€. Cancelaciones con menos de 48h de antelación conllevan retención de la señal. Pago del resto al finalizar el trabajo y antes de la entrega.</p>
+    </div>
+    <div class="term-card">
+      <div class="term-num">03</div>
+      <h3>Garantía de los tratamientos</h3>
+      <p>Los recubrimientos cerámicos Gtechniq incluyen la garantía del fabricante sujeta a mantenimiento adecuado. Dave Pro Detailing ofrece revisión gratuita a los 30 días de la aplicación.</p>
+    </div>
+    <div class="term-card">
+      <div class="term-num">04</div>
+      <h3>Plazos y entrega</h3>
+      <p>Los plazos son estimados y pueden variar según el estado del vehículo. Se comunicará al cliente cualquier variación significativa antes de continuar el trabajo. La entrega se realiza previa liquidación completa.</p>
+    </div>
+    <div class="term-card">
+      <div class="term-num">05</div>
+      <h3>Responsabilidad</h3>
+      <p>Se dispone de seguro de responsabilidad civil. En caso de incidencia, se notificará al cliente en el mismo día. La resolución se realizará por vía amistosa en primera instancia.</p>
+    </div>
+    <div class="term-card">
+      <div class="term-num">06</div>
+      <h3>Uso de imágenes</h3>
+      <p>Salvo indicación contraria, Dave Pro Detailing podrá utilizar imágenes del trabajo realizado para uso en redes sociales y materiales de marketing, sin mostrar datos personales identificativos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PARA QUIÉN ES
+═══════════════════════════════════════ -->
+<div class="for-section">
+  <div>
+    <div>
+      <div class="section-label">Para quién es</div>
+      <h2 class="section-title">Para ti si<br><span class="gold">estás aquí</span></h2>
+      <ul class="for-list">
+        <li><span class="for-icon">🚀</span>Acabas de empezar como detailer autónomo y quieres arrancar con estructura profesional desde el día uno.</li>
+        <li><span class="for-icon">📈</span>Llevas tiempo trabajando pero te falta formalizar: presupuestos, documentos, precios claros.</li>
+        <li><span class="for-icon">🤝</span>Eres detailer y a veces te entra un trabajo técnico que necesitas apoyo — corrección difícil, cerámico, algo que no quieres hacer solo.</li>
+        <li><span class="for-icon">⚖️</span>Has tenido un problema con un cliente por un daño que "no estaba antes" y quieres que no vuelva a pasar.</li>
+      </ul>
+    </div>
+    <div class="not-for">
+      <h4>No es para ti si…</h4>
+      <ul>
+        <li>Ya tienes todo esto montado y funcionando</li>
+        <li>Buscas formación técnica de detailing</li>
+        <li>Quieres un curso de Instagram o marketing</li>
+      </ul>
+    </div>
+  </div>
+  <div>
+    <div class="section-label">El autor</div>
+    <h2 class="section-title">Hecho por<br><span class="gold">alguien que</span><br>lo usa</h2>
+    <p style="font-size:15px; line-height:1.8; color:rgba(245,245,240,0.6); margin-top:16px;">
+      No soy un consultor de negocios. Soy un detailer autónomo que montó su negocio desde cero en San Javier, Murcia, con más de 200 trabajos encima y colaboraciones B2B activas.
+    </p>
+    <p style="font-size:15px; line-height:1.8; color:rgba(245,245,240,0.6); margin-top:12px;">
+      Estos documentos los uso cada semana. Si funcionan para mí, funcionan para ti.
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ABOUT (STATS)
+═══════════════════════════════════════ -->
+<section>
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="avatar-initial">D</div>
+      <h3>David Prieto</h3>
+      <p>Dave Pro Detailing · San Javier, Murcia</p>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">200+</div>
+          <div class="stat-label">Trabajos</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2023</div>
+          <div class="stat-label">Desde</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">GTK</div>
+          <div class="stat-label">Gtechniq</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">B2B</div>
+          <div class="stat-label">Activo</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">Credenciales</div>
+      <h2 class="section-title">No teoría.<br><span class="gold">Práctica real.</span></h2>
+      <p>Formado por Leandro, Federica y Dani en DetailPark. Instalador de Gtechniq con local propio. Trabajo con particulares y colaboraciones B2B con talleres y concesionarios en la zona de Murcia.</p>
+      <p>Todo lo que está en este kit lo construí yo, lo mejoré con cada trabajo, y lo sigo usando hoy. Esto no es un template de ChatGPT — es mi sistema real.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CTA FINAL
+═══════════════════════════════════════ -->
+<div class="cta-final" id="comprar">
+  <h2>¿A qué<br><span style="color:var(--gold);">esperas?</span></h2>
+  <p>4 documentos. Un negocio más profesional desde mañana.</p>
+
+  <div style="display:flex; flex-direction:column; align-items:center; gap:20px; position:relative;">
+
+    <!-- Precio -->
+    <div style="display:flex; align-items:baseline; gap:12px; justify-content:center;">
+      <span style="font-family:'Barlow Condensed',sans-serif; font-size:22px; color:var(--grey-text); text-decoration:line-through;">74€</span>
+      <span style="font-family:'Bebas Neue',sans-serif; font-size:72px; color:var(--gold); line-height:1;">37€</span>
+      <span style="background:var(--gold); color:var(--black); font-family:'Barlow Condensed',sans-serif; font-size:18px; font-weight:700; padding:8px 14px; align-self:center;">−50%</span>
+    </div>
+
+    <a href="https://buy.stripe.com/8x24gs0dFeot14F8ZC4wM05" target="_blank" class="btn-primary" style="font-size:18px; padding:20px 56px;">
+      Quiero el Dave Business Kit →
+    </a>
+    <div class="guarantee">🔒 Pago seguro · Entrega inmediata · Sin suscripciones</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer>
+  <div class="logo">DAVE PRO DETAILING</div>
+  <p>San Javier, Murcia · daveprodetailing.com · @dave_pro_detailing</p>
+  <p style="margin-top:8px;">686 369 451 · davekleaner@gmail.com</p>
+</footer>
+
+</body>
+</html>
